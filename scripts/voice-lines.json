@@ -1,0 +1,614 @@
+[
+  {
+    "key": "1musr7i3z",
+    "text": "Hi! I'm Tricky, Bhuvan's portfolio guide. Bhuvan is a Flutter Developer from Hyderabad. Scroll down, or take the tour and I'll show you around!"
+  },
+  {
+    "key": "1n37jkx48",
+    "text": "This is Bhuvan's story in short: a Flutter Developer who studied engineering at Avanthi Institute of Engineering and Technology and loves building apps."
+  },
+  {
+    "key": "1l158zr4w",
+    "text": "Here's the toolbox: Flutter and Dart for apps, Provider and ChangeNotifier for state, plus REST APIs, Firebase, FastAPI, Python, PostgreSQL, React, JavaScript, Git and Postman."
+  },
+  {
+    "key": "12mfrmn3v",
+    "text": "Three projects: Digi Sanchika, the Device Monitoring System and Task Driver. Press View Details on a card to see how each one works inside."
+  },
+  {
+    "key": "1wvtoc73q",
+    "text": "Bhuvan joined ACS Technologies Limited on 18 March 2025 as a Software Engineer and Flutter Developer. These are the areas he works in."
+  },
+  {
+    "key": "1akl7uc2f",
+    "text": "This timeline runs from school to a first professional role. Tap any step to expand it."
+  },
+  {
+    "key": "1lj93n92v",
+    "text": "Life isn't only code! Bhuvan enjoys videos, photography, music, movies, and fashion inspired by actors."
+  },
+  {
+    "key": "b8l0pr2l",
+    "text": "Want to work together or just say hi? Reach out here. Thanks for visiting, and see you again!"
+  },
+  {
+    "key": "1xpvs2u1l",
+    "text": "Beep boop! Taking my magic stick for a walk. Tap tap tap!"
+  },
+  {
+    "key": "j1k0ic1w",
+    "text": "Left foot, right foot, hot reload! I'm walking my stick, not my dog."
+  },
+  {
+    "key": "15qtxls1p",
+    "text": "Just a little stroll. Don't worry, I won't leave your screen!"
+  },
+  {
+    "key": "qxpqfe17",
+    "text": "Whoosh! Careful, my stick has zero latency."
+  },
+  {
+    "key": "qkxz3m1a",
+    "text": "Hi-yah! I'm swinging my stick at all the bugs!"
+  },
+  {
+    "key": "1tbedss1b",
+    "text": "Swish swish! That's how I fix a merge conflict."
+  },
+  {
+    "key": "xgyquk18",
+    "text": "Wheeee! I'm spinning like a loading spinner!"
+  },
+  {
+    "key": "wkrh5c1e",
+    "text": "Round and round! Still faster than my first build!"
+  },
+  {
+    "key": "1lbrmu11h",
+    "text": "Look, no dizziness! Robots don't get dizzy. Probably."
+  },
+  {
+    "key": "1qjgore1d",
+    "text": "Boing boing boing! Higher than my stack overflow!"
+  },
+  {
+    "key": "e3f6rv17",
+    "text": "Hop hop hooray! I jump when the tests pass!"
+  },
+  {
+    "key": "ohbc9918",
+    "text": "Boing! That's my favourite widget animation."
+  },
+  {
+    "key": "1upta8g1d",
+    "text": "Ta-da! A perfect backflip, with zero null errors!"
+  },
+  {
+    "key": "639r9i18",
+    "text": "Flip! I practised that one on a hot restart."
+  },
+  {
+    "key": "urlg7n10",
+    "text": "Wheee, flip! Please clap. Beep boop."
+  },
+  {
+    "key": "1avqxea1d",
+    "text": "Time for my debug dance! Left, right, hot reload!"
+  },
+  {
+    "key": "1f8dryy19",
+    "text": "Do the Flutter shuffle! Wiggle wiggle widget!"
+  },
+  {
+    "key": "21gppc17",
+    "text": "Boogie time! My stick has rhythm, you know."
+  },
+  {
+    "key": "16b3vqa11",
+    "text": "Abracadabra! I turn coffee into code!"
+  },
+  {
+    "key": "1f02qpt1a",
+    "text": "Sparkle sparkle! My magic stick says: ship it!"
+  },
+  {
+    "key": "er555k1a",
+    "text": "Zap! Poof! Now your app has fewer bugs. Maybe."
+  },
+  {
+    "key": "17s13lf2x",
+    "text": "Hi there! I'm Tricky, and this is my magic stick. Poke me again for a funny move, or press Take the tour!"
+  },
+  {
+    "key": "80icuh22",
+    "text": "Tour over! Explore wherever you like, and tap me any time you want a hint."
+  },
+  {
+    "key": "1kegrdv1j",
+    "text": "That is the whole tour. Thanks for hanging out with me!"
+  },
+  {
+    "key": "n4zwgi1f",
+    "text": "Hello again! I will keep guiding you as you scroll."
+  },
+  {
+    "key": "8n6wxk14",
+    "text": "Voice is on! Can you hear me? Beep boop!"
+  },
+  {
+    "key": "3bog0z3w",
+    "text": "Hi! I'm Tricky. Let me show you around Digi Sanchika. Digi Sanchika: Document Management System. Tap a card and I'll go through it with you."
+  },
+  {
+    "key": "voauq92e",
+    "text": "Digi Sanchika: Document Management System. Tap a card and I'll go through it with you."
+  },
+  {
+    "key": "muzjad2g",
+    "text": "These are the things Bhuvan worked on in this project. Tap any card and I'll explain it."
+  },
+  {
+    "key": "1gffqtl2h",
+    "text": "7 technologies are used here. Tap a card and I'll tell you what it is and why it matters."
+  },
+  {
+    "key": "19bu4g526",
+    "text": "Here is how it was built, in 5 steps. Tap a step and I'll explain how it fits."
+  },
+  {
+    "key": "bkps2g3f",
+    "text": "Let's follow one action through the app in 6 steps. Tap a step, or press Play walkthrough and I'll narrate the whole thing."
+  },
+  {
+    "key": "p654t62w",
+    "text": "The app is split into 4 layers. Tap a layer, or press Trace a request to watch data travel through them."
+  },
+  {
+    "key": "3gxew726",
+    "text": "These are the main things the app lets people do. Tap one and I'll explain it."
+  },
+  {
+    "key": "1kvb0cv2g",
+    "text": "Every project has hurdles. Tap a card to reveal what was tricky and what Bhuvan learned."
+  },
+  {
+    "key": "1djh1xc2k",
+    "text": "6 screenshots from the app. Use the arrows to browse, and tap one to hear about that screen."
+  },
+  {
+    "key": "16f0suv52",
+    "text": "Digi Sanchika is a Document Management System: an application for keeping digital documents organised and easy to find, built as a Flutter app that talks to a backend over REST APIs."
+  },
+  {
+    "key": "3yckwp3x",
+    "text": "The goal of this kind of system is to replace scattered files with one structured place where documents can be stored, browsed and retrieved."
+  },
+  {
+    "key": "1qs2rhn2r",
+    "text": "Part of Bhuvan's role: Flutter Developer: building the app screens and widgets in Flutter and Dart."
+  },
+  {
+    "key": "5je9lw2b",
+    "text": "Part of Bhuvan's role: Managing application state with Provider and ChangeNotifier."
+  },
+  {
+    "key": "14gjs8s2n",
+    "text": "Part of Bhuvan's role: Integrating the app with backend REST APIs and handling their responses."
+  },
+  {
+    "key": "h9xah42c",
+    "text": "Part of Bhuvan's role: Testing endpoints with Postman and tracking changes with Git."
+  },
+  {
+    "key": "1sasx6n1m",
+    "text": "One of the main features: Organised browsing of documents."
+  },
+  {
+    "key": "1oyy31k1p",
+    "text": "One of the main features: Search to locate documents quickly."
+  },
+  {
+    "key": "c6h2uw1s",
+    "text": "One of the main features: Clear loading, empty and error states."
+  },
+  {
+    "key": "1xmhvuk1j",
+    "text": "One of the main features: Responsive Flutter interface."
+  },
+  {
+    "key": "1o7o99k5k",
+    "text": "Flutter is Google's UI toolkit. One Dart codebase builds the app's screens for Android and iOS, which makes it great for cross-platform apps. In this project it handles: cross-platform user interface."
+  },
+  {
+    "key": "dhlw5t51",
+    "text": "Dart is the programming language Flutter apps are written in. It is fast, strongly typed and designed for building user interfaces. In this project it handles: application language."
+  },
+  {
+    "key": "1awurg35d",
+    "text": "Provider is a Flutter package for sharing state. Widgets listen to a provider and rebuild only when the data they use changes. In this project it handles: dependency injection and state wiring."
+  },
+  {
+    "key": "sz1xyv5i",
+    "text": "ChangeNotifier is a small Flutter class that holds state. When the data changes it calls notifyListeners(), and every widget listening rebuilds. In this project it handles: observable state classes."
+  },
+  {
+    "key": "1wv0lgd56",
+    "text": "A REST API lets the app talk to the backend over HTTP: the app sends a request and the server answers with data, usually JSON. In this project it handles: communication with the backend."
+  },
+  {
+    "key": "1p5wq6w53",
+    "text": "Postman is a tool for trying API endpoints by hand, so requests and responses can be checked before they are wired into the app. In this project it handles: api testing and debugging."
+  },
+  {
+    "key": "ogmhu3u",
+    "text": "Git records every change to the code, so work can be reviewed, shared and rolled back safely. In this project it handles: version control."
+  },
+  {
+    "key": "11rpcwg48",
+    "text": "Step 1 of 5, Feature-based structure: Screens, widgets, models and services are grouped so each part of the app stays easy to find. Next comes “Models”."
+  },
+  {
+    "key": "1usviq539",
+    "text": "Step 2 of 5, Models: Dart classes mirror the JSON returned by the API and handle parsing. Next comes “Service layer”."
+  },
+  {
+    "key": "1bo344g3m",
+    "text": "Step 3 of 5, Service layer: One place wraps the HTTP calls, so screens never talk to the network directly. Next comes “Providers”."
+  },
+  {
+    "key": "c642md3t",
+    "text": "Step 4 of 5, Providers: ChangeNotifier classes hold state (loading, data, errors) and expose actions to the UI. Next comes “Reactive UI”."
+  },
+  {
+    "key": "l9s1dg3n",
+    "text": "Step 5 of 5, Reactive UI: Widgets listen to providers and rebuild only when the state they use changes. That completes the picture."
+  },
+  {
+    "key": "8g86in2k",
+    "text": "Step 1 of 6, User action: The user taps or searches in a screen. Next comes “Provider call”."
+  },
+  {
+    "key": "k18re52k",
+    "text": "Step 2 of 6, Provider call: The widget calls a method on its provider. Next comes “Request”."
+  },
+  {
+    "key": "150k5fc30",
+    "text": "Step 3 of 6, Request: The provider sets loading and asks the service to call the API. Next comes “Response”."
+  },
+  {
+    "key": "zodnzy2j",
+    "text": "Step 4 of 6, Response: JSON comes back and is parsed into Dart models. Next comes “Notify”."
+  },
+  {
+    "key": "1fmweju2l",
+    "text": "Step 5 of 6, Notify: notifyListeners() tells the UI that state changed. Next comes “Rebuild”."
+  },
+  {
+    "key": "1r7zgup2m",
+    "text": "Step 6 of 6, Rebuild: Listening widgets rebuild with the new data. That completes the picture."
+  },
+  {
+    "key": "bw0xb37x",
+    "text": "Presentation layer. This is what the user sees: screens and widgets. It only shows the current state and passes taps and typing down to the layer below. In this project: Flutter screens and reusable widgets. Requests travel down to the state management layer, and results come back up."
+  },
+  {
+    "key": "geqy728f",
+    "text": "State management layer. This layer holds the data the screens need, such as loading, results and errors. Widgets listen to it, so the screen updates by itself when the state changes. In this project: Provider with ChangeNotifier classes. Requests travel down to the data layer, and results come back up."
+  },
+  {
+    "key": "hvw4u97j",
+    "text": "Data layer. This layer talks to the outside world. Services send the requests, and models turn the raw response into clean Dart objects. In this project: Services and models that call and parse the API. Requests travel down to the backend layer, and results come back up."
+  },
+  {
+    "key": "9mt0e36f",
+    "text": "Backend layer. This is the server side. It receives the requests, applies the rules and sends data back. In this project: REST API serving the application data. This is the end of the line, where the answer starts its trip back up."
+  },
+  {
+    "key": "1vuwaae4y",
+    "text": "Challenge: Keeping state consistent across several screens. What Bhuvan learned: Centralising state in providers gave screens one source of truth instead of duplicated variables."
+  },
+  {
+    "key": "7hthz748",
+    "text": "Challenge: Handling slow or failing network calls. What Bhuvan learned: Modelling loading, success and error as explicit states made the UI predictable."
+  },
+  {
+    "key": "1k70swd4a",
+    "text": "Challenge: Keeping the app and API in agreement. What Bhuvan learned: Testing endpoints in Postman first made it easier to match models to real responses."
+  },
+  {
+    "key": "1dgv3ni1w",
+    "text": "Sign in: Digi Sanchika sign-in screen with email and password fields"
+  },
+  {
+    "key": "1q6cmjx29",
+    "text": "Home: Digi Sanchika home screen with quick actions, recent documents and activity"
+  },
+  {
+    "key": "x3r0mj26",
+    "text": "My Files: Digi Sanchika My Files screen with active folders and working drafts"
+  },
+  {
+    "key": "q6wwl01w",
+    "text": "Shared: Digi Sanchika Shared screen with an empty received workspace"
+  },
+  {
+    "key": "1w652ym21",
+    "text": "Favourites: Digi Sanchika Favourites screen listing folders and documents"
+  },
+  {
+    "key": "1uxe7se2h",
+    "text": "Profile: Digi Sanchika profile screen with pending requests, library and account security"
+  },
+  {
+    "key": "1di8xgg4o",
+    "text": "Hi! I'm Tricky. Let me show you around Device Monitoring System. Device Monitoring System: Keep an eye on connected devices. Tap a card and I'll go through it with you."
+  },
+  {
+    "key": "h9cwea2v",
+    "text": "Device Monitoring System: Keep an eye on connected devices. Tap a card and I'll go through it with you."
+  },
+  {
+    "key": "1vtx50r3f",
+    "text": "Let's follow one action through the app in 5 steps. Tap a step, or press Play walkthrough and I'll narrate the whole thing."
+  },
+  {
+    "key": "5r5kq30",
+    "text": "Screenshots and links will appear here. Anything not published yet is marked as such, so nothing is made up."
+  },
+  {
+    "key": "bq52cn4b",
+    "text": "The Device Monitoring System is an application for viewing the state of devices in one place, so that a device that needs attention can be noticed quickly."
+  },
+  {
+    "key": "1vf86jg3i",
+    "text": "It follows the same Flutter client and REST API approach as my other projects, with an emphasis on showing fresh data clearly."
+  },
+  {
+    "key": "w2mttm2g",
+    "text": "Part of Bhuvan's role: Flutter Developer: designing and building the monitoring screens."
+  },
+  {
+    "key": "gaddel2i",
+    "text": "Part of Bhuvan's role: Fetching device data from REST APIs and keeping it fresh in the UI."
+  },
+  {
+    "key": "xy5aba22",
+    "text": "Part of Bhuvan's role: Structuring state with Provider and ChangeNotifier."
+  },
+  {
+    "key": "8uq1c02m",
+    "text": "Part of Bhuvan's role: Verifying API behaviour with Postman and using Git for version control."
+  },
+  {
+    "key": "y0v3ew1z",
+    "text": "One of the main features: Overview of devices and their current status."
+  },
+  {
+    "key": "1mm1los1r",
+    "text": "One of the main features: Detail view for an individual device."
+  },
+  {
+    "key": "10e02qt1k",
+    "text": "One of the main features: Data refresh from the backend."
+  },
+  {
+    "key": "54roem1n",
+    "text": "One of the main features: Clear loading and error feedback."
+  },
+  {
+    "key": "uabmho4o",
+    "text": "Provider is a Flutter package for sharing state. Widgets listen to a provider and rebuild only when the data they use changes. In this project it handles: state wiring."
+  },
+  {
+    "key": "pi92me4w",
+    "text": "A REST API lets the app talk to the backend over HTTP: the app sends a request and the server answers with data, usually JSON. In this project it handles: fetching device data."
+  },
+  {
+    "key": "150fnlr4p",
+    "text": "Postman is a tool for trying API endpoints by hand, so requests and responses can be checked before they are wired into the app. In this project it handles: api testing."
+  },
+  {
+    "key": "jw5woj3e",
+    "text": "Step 1 of 5, Device models: Dart models describe a device and its status as returned by the API. Next comes “API service”."
+  },
+  {
+    "key": "71zcb13f",
+    "text": "Step 2 of 5, API service: A service class requests device data and returns parsed models. Next comes “Monitoring provider”."
+  },
+  {
+    "key": "4kz7y53m",
+    "text": "Step 3 of 5, Monitoring provider: A ChangeNotifier holds the current list, the loading flag and any error. Next comes “Status UI”."
+  },
+  {
+    "key": "houx9j32",
+    "text": "Step 4 of 5, Status UI: Widgets present each device and make its status easy to scan. Next comes “Refreshing”."
+  },
+  {
+    "key": "1mokkqu36",
+    "text": "Step 5 of 5, Refreshing: Data can be reloaded so the screen reflects the latest state. That completes the picture."
+  },
+  {
+    "key": "z9rpn52u",
+    "text": "Step 1 of 5, Open screen: The monitoring screen asks its provider to load devices. Next comes “Fetch”."
+  },
+  {
+    "key": "12wiaru23",
+    "text": "Step 2 of 5, Fetch: The provider calls the API service. Next comes “Parse”."
+  },
+  {
+    "key": "1u945mp2d",
+    "text": "Step 3 of 5, Parse: The response is converted into device models. Next comes “Store”."
+  },
+  {
+    "key": "y5rg7l2p",
+    "text": "Step 4 of 5, Store: The provider saves the list and calls notifyListeners(). Next comes “Render”."
+  },
+  {
+    "key": "4i2x7y2o",
+    "text": "Step 5 of 5, Render: The device list rebuilds with current statuses. That completes the picture."
+  },
+  {
+    "key": "4ge3dh82",
+    "text": "Presentation layer. This is what the user sees: screens and widgets. It only shows the current state and passes taps and typing down to the layer below. In this project: Device list and detail screens in Flutter. Requests travel down to the state management layer, and results come back up."
+  },
+  {
+    "key": "9uh7gh8k",
+    "text": "State management layer. This layer holds the data the screens need, such as loading, results and errors. Widgets listen to it, so the screen updates by itself when the state changes. In this project: Provider with a monitoring ChangeNotifier. Requests travel down to the data layer, and results come back up."
+  },
+  {
+    "key": "o6k3yc71",
+    "text": "Data layer. This layer talks to the outside world. Services send the requests, and models turn the raw response into clean Dart objects. In this project: API service and device models. Requests travel down to the backend layer, and results come back up."
+  },
+  {
+    "key": "cg0ch66c",
+    "text": "Backend layer. This is the server side. It receives the requests, applies the rules and sends data back. In this project: REST API that supplies device data. This is the end of the line, where the answer starts its trip back up."
+  },
+  {
+    "key": "1dy2yip4o",
+    "text": "Challenge: Showing changing data without confusing the user. What Bhuvan learned: Separating loading, loaded and error states kept the screen stable while data updated."
+  },
+  {
+    "key": "1v57o9f3m",
+    "text": "Challenge: Avoiding unnecessary rebuilds. What Bhuvan learned: Listening only to the state a widget needs keeps the UI responsive."
+  },
+  {
+    "key": "paja1q3t",
+    "text": "Hi! I'm Tricky. Let me show you around Task Driver. Task Driver: Task management application. Tap a card and I'll go through it with you."
+  },
+  {
+    "key": "e9adyo2d",
+    "text": "Task Driver: Task management application. Tap a card and I'll go through it with you."
+  },
+  {
+    "key": "1whiafl3h",
+    "text": "Task Driver is a task management application for keeping track of work that needs to be done and moving it toward completion."
+  },
+  {
+    "key": "dx9i1i38",
+    "text": "It is built with Flutter and shows how I structure everyday app features: forms, lists, state changes and API calls."
+  },
+  {
+    "key": "70ngw32d",
+    "text": "Part of Bhuvan's role: Flutter Developer: building the task screens, forms and lists."
+  },
+  {
+    "key": "14fqwqh24",
+    "text": "Part of Bhuvan's role: Managing task state with Provider and ChangeNotifier."
+  },
+  {
+    "key": "t67s991r",
+    "text": "Part of Bhuvan's role: Connecting the app to backend REST APIs."
+  },
+  {
+    "key": "1nc6ytf25",
+    "text": "Part of Bhuvan's role: Using Postman for testing and Git for version control."
+  },
+  {
+    "key": "1rgg16z1c",
+    "text": "One of the main features: Create and view tasks."
+  },
+  {
+    "key": "o1bfkm1n",
+    "text": "One of the main features: Update a task as work progresses."
+  },
+  {
+    "key": "qt3i8v1g",
+    "text": "One of the main features: Simple, focused interface."
+  },
+  {
+    "key": "1oqznrv1m",
+    "text": "One of the main features: Loading, empty and error states."
+  },
+  {
+    "key": "atb6vo4u",
+    "text": "A REST API lets the app talk to the backend over HTTP: the app sends a request and the server answers with data, usually JSON. In this project it handles: task data exchange."
+  },
+  {
+    "key": "1mxf9iz35",
+    "text": "Step 1 of 5, Task model: A Dart class represents a task and converts to and from JSON. Next comes “Task service”."
+  },
+  {
+    "key": "1bfu6x238",
+    "text": "Step 2 of 5, Task service: API calls for reading and changing tasks live in one service. Next comes “Task provider”."
+  },
+  {
+    "key": "2ncz0u3m",
+    "text": "Step 3 of 5, Task provider: A ChangeNotifier keeps the list of tasks and exposes actions for the UI. Next comes “Forms and lists”."
+  },
+  {
+    "key": "1uoo4p22t",
+    "text": "Step 4 of 5, Forms and lists: Flutter widgets collect input and display tasks. Next comes “Feedback”."
+  },
+  {
+    "key": "5c842q30",
+    "text": "Step 5 of 5, Feedback: Loading, empty and error messages keep the user informed. That completes the picture."
+  },
+  {
+    "key": "ka7ohm2f",
+    "text": "Step 1 of 5, User input: The user adds or updates a task. Next comes “Provider action”."
+  },
+  {
+    "key": "1dpd1ro2v",
+    "text": "Step 2 of 5, Provider action: The screen calls a method on the task provider. Next comes “API request”."
+  },
+  {
+    "key": "1dc7zt42p",
+    "text": "Step 3 of 5, API request: The service sends the change to the backend. Next comes “State update”."
+  },
+  {
+    "key": "1xejzfc2x",
+    "text": "Step 4 of 5, State update: The provider updates its list and notifies listeners. Next comes “UI refresh”."
+  },
+  {
+    "key": "18nwksb2n",
+    "text": "Step 5 of 5, UI refresh: The task list rebuilds to show the result. That completes the picture."
+  },
+  {
+    "key": "jgsthn80",
+    "text": "Presentation layer. This is what the user sees: screens and widgets. It only shows the current state and passes taps and typing down to the layer below. In this project: Flutter task list and task form screens. Requests travel down to the state management layer, and results come back up."
+  },
+  {
+    "key": "1hcdmd68e",
+    "text": "State management layer. This layer holds the data the screens need, such as loading, results and errors. Widgets listen to it, so the screen updates by itself when the state changes. In this project: Provider with a task ChangeNotifier. Requests travel down to the data layer, and results come back up."
+  },
+  {
+    "key": "yy6zck6u",
+    "text": "Data layer. This layer talks to the outside world. Services send the requests, and models turn the raw response into clean Dart objects. In this project: Task service and model. Requests travel down to the backend layer, and results come back up."
+  },
+  {
+    "key": "rem8jc60",
+    "text": "Backend layer. This is the server side. It receives the requests, applies the rules and sends data back. In this project: REST API for task data. This is the end of the line, where the answer starts its trip back up."
+  },
+  {
+    "key": "jt0fhl4d",
+    "text": "Challenge: Keeping the list in sync after changes. What Bhuvan learned: Updating state in one provider and notifying listeners keeps every screen consistent."
+  },
+  {
+    "key": "4e62m041",
+    "text": "Challenge: Validating user input cleanly. What Bhuvan learned: Keeping validation close to the form while keeping business logic in the provider."
+  },
+  {
+    "key": "1axqyys2i",
+    "text": "Overview: Task Driver overview screen with task totals, overall progress and today's tasks"
+  },
+  {
+    "key": "1ijpozf27",
+    "text": "Projects: Task Driver projects screen with project statistics and project cards"
+  },
+  {
+    "key": "uc0x21v",
+    "text": "Team: Task Driver team overview screen listing organisation members"
+  },
+  {
+    "key": "176evw228",
+    "text": "Schedule: Task Driver schedule screen with a weekly calendar and upcoming events"
+  },
+  {
+    "key": "1okjdvp1x",
+    "text": "Profile: Task Driver profile screen with account details and settings"
+  },
+  {
+    "key": "imvliw2q",
+    "text": "Meeting details: Task Driver meeting details screen with participants and voice recording controls"
+  }
+]
