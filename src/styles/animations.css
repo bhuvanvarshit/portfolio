@@ -1,0 +1,301 @@
+/* ==========================================================================
+   animations.css — keyframes, scroll reveal and Tricky robot states
+   All motion is disabled under prefers-reduced-motion at the bottom.
+   ========================================================================== */
+
+/* ---------- Scroll reveal (only when JS is on, so content never stays hidden) ----------
+   Uses the individual `translate` / `scale` properties so `transform` stays free for hover lifts.
+   Every element animates once, with a natural ease-out and a 0.75s duration. */
+.js .reveal {
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+  --rx: 0px; --ry: 18px; --rs: 1;
+  opacity: 0;
+  translate: var(--rx) var(--ry);
+  scale: var(--rs);
+  transition:
+    opacity .75s var(--ease-reveal) var(--delay, 0ms),
+    translate .75s var(--ease-reveal) var(--delay, 0ms),
+    scale .75s var(--ease-reveal) var(--delay, 0ms),
+    transform .25s ease, border-color .25s ease, background-color .25s ease, box-shadow .25s ease, color .25s ease;
+}
+.js .reveal--left  { --rx: -24px; --ry: 0px; }
+.js .reveal--right { --rx: 24px;  --ry: 0px; }
+.js .reveal--scale { --ry: 18px; --rs: .985; }
+.js .reveal--fade  { --ry: 0px; }
+.js .reveal.is-visible { opacity: 1; translate: 0 0; scale: 1; }
+
+/* Section headers: eyebrow, title and subtitle rise one after another (0.1s apart) */
+.js .section-head.reveal, .js .cx-head.reveal { opacity: 1; translate: none; scale: none; }
+.js .section-head.reveal > *, .js .cx-head.reveal > * {
+  opacity: 0;
+  translate: 0 16px;
+  transition: opacity .75s cubic-bezier(0.22, 1, 0.36, 1), translate .75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js .section-head.reveal.is-visible > *, .js .cx-head.reveal.is-visible > * { opacity: 1; translate: 0 0; }
+.js .section-head.reveal > :nth-child(2), .js .cx-head.reveal > :nth-child(2) { transition-delay: .1s; }
+.js .section-head.reveal > :nth-child(3), .js .cx-head.reveal > :nth-child(3) { transition-delay: .2s; }
+.js .section-head.reveal > :nth-child(4), .js .cx-head.reveal > :nth-child(4) { transition-delay: .3s; }
+
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(107, 122, 58, .45); }
+  50%      { box-shadow: 0 0 0 6px rgba(107, 122, 58, 0); }
+}
+.pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--indicator); animation: pulse 2.4s ease-in-out infinite; }
+
+
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(8px) scale(.96); }
+  to   { opacity: 1; transform: none; }
+}
+.bubble.is-new { animation: bubble-in .35s var(--ease); }
+
+/* ---------- Tricky robot ----------
+   The robot is an inline SVG; states are driven by [data-state] on the root:
+   idle | wave | think (+ data-talking for the mouth)                                              */
+.tricky { display: block; width: 100%; height: auto; overflow: visible; }
+
+
+
+/* ---------- Tricky robot palette (light theme): warm body, olive trim, dark face so the eyes read clearly ---------- */
+.tricky__body, .tricky__head { fill: #F4F1E8; stroke: #566330; stroke-width: 2.5; }
+.tricky__face { fill: #1F2420; stroke: none; }
+.tricky__arm rect, .tricky__arm circle { fill: #F4F1E8; stroke: #566330; stroke-width: 2.5; }
+.tricky__leg { fill: #F4F1E8; stroke: #566330; stroke-width: 2.5; }
+.tricky__antenna line { stroke: #566330; stroke-width: 3; stroke-linecap: round; }
+.tricky__bulb { fill: #8A9A5B; }
+.tricky__chest { fill: #8A9A5B; }
+.tricky__eye { fill: #D2DEA4; }
+.tricky__mouth { fill: none; stroke: #D2DEA4; stroke-width: 3.5; stroke-linecap: round; }
+.tricky__shadow { fill: rgba(31, 36, 32, .12); }
+.tricky__cheek { fill: rgba(210, 222, 164, .28); }
+.tricky__think { fill: #566330; opacity: 0; }
+.tricky__think text { font: 800 22px var(--font); }
+.tricky__circuit { fill: none; stroke: #8A9A5B; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+.tricky__node { fill: #8A9A5B; }
+.tricky__ring { fill: none; stroke: #8A9A5B; stroke-width: 1.5; opacity: .6; }
+.tricky__pod { fill: #E3DFD2; stroke: #566330; stroke-width: 2; }
+
+/* Floating */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes shadow-pulse {
+  0%, 100% { transform: scaleX(1);   opacity: .9; }
+  50%      { transform: scaleX(.82); opacity: .5; }
+}
+.tricky__float { animation: float 4s ease-in-out infinite; }
+.tricky__shadow { transform-box: fill-box; transform-origin: center; animation: shadow-pulse 4s ease-in-out infinite; }
+
+/* Blinking */
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(.08); }
+}
+.tricky__eye { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
+.tricky__eye:nth-child(2) { animation-delay: .04s; }
+.tricky__eyes { transition: transform .15s ease-out; }
+
+/* Antenna glow */
+@keyframes bulb { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+.tricky__bulb { animation: bulb 2.4s ease-in-out infinite; }
+@keyframes chest { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.tricky__chest { animation: chest 2.4s ease-in-out infinite; }
+
+/* Waving: right arm pivots around the shoulder (in SVG user units) */
+@keyframes wave {
+  0%, 100% { transform: rotate(-135deg); }
+  25%      { transform: rotate(-165deg); }
+  75%      { transform: rotate(-110deg); }
+}
+.tricky__arm--right { transform-origin: 156px 146px; transition: transform .5s var(--ease); }
+.tricky[data-state="wave"] .tricky__arm--right { animation: wave .8s ease-in-out infinite; }
+
+/* Thinking: eyes glance up, antenna pulses, thought dots appear, head tilts */
+@keyframes think-dots {
+  0%, 100% { opacity: .2; }
+  50%      { opacity: 1; }
+}
+@keyframes tilt {
+  0%, 100% { transform: rotate(0); }
+  50%      { transform: rotate(-3deg); }
+}
+.tricky[data-state="think"] .tricky__think { opacity: 1; }
+.tricky[data-state="think"] .tricky__think circle { animation: think-dots 1s ease-in-out infinite; }
+.tricky[data-state="think"] .tricky__think circle:nth-of-type(2) { animation-delay: .2s; }
+.tricky[data-state="think"] .tricky__think circle:nth-of-type(3) { animation-delay: .4s; }
+.tricky[data-state="think"] .tricky__eyes { transform: translate(-5px, -6px); }
+.tricky[data-state="think"] .tricky__headgroup { transform-origin: 100px 130px; animation: tilt 1.6s ease-in-out infinite; }
+.tricky[data-state="think"] .tricky__bulb { animation-duration: .8s; }
+
+/* Talking: mouth opens and closes */
+@keyframes talk {
+  0%, 100% { transform: scaleY(1); }
+  50%      { transform: scaleY(1.9); }
+}
+.tricky__mouth { transform-box: fill-box; transform-origin: center; }
+.tricky[data-talking="true"] .tricky__mouth { animation: talk .28s ease-in-out infinite; }
+
+/* Guide widget avatar waves briefly when it appears */
+.guide.is-visible .tricky__float { animation-duration: 3.2s; }
+
+
+@keyframes modal-in { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+.modal[open] { animation: modal-in .35s var(--ease); }
+
+@keyframes card-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes flow-down { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 4px; } }
+
+/* ---------- Tricky's magic stick and silly moves ----------
+   The stick lives inside the right arm, so every arm animation carries it along.
+   Moves (data-state): walk | swing | spin | jump | flip | dance | magic.
+   The whole robot moves via the individual `translate` / `rotate` / `scale` properties on the <svg>. */
+.tricky__stick line:nth-child(1) { stroke: #6B4A22; stroke-width: 8; stroke-linecap: round; }
+.tricky__stick line:nth-child(2) { stroke: #A8B77A; stroke-width: 4.5; stroke-linecap: round; }
+.tricky__star { fill: #8A9A5B; transform-box: fill-box; transform-origin: center; animation: star-twinkle 2.4s ease-in-out infinite; }
+.tricky__sparkles { fill: none; stroke: #8A9A5B; stroke-width: 2.2; stroke-linecap: round; opacity: 0; }
+.tricky__sparkles path { transform-box: fill-box; transform-origin: center; }
+.tricky__arm--left { transform-origin: 44px 146px; transition: transform .5s var(--ease); }
+.tricky__leg { transform-box: fill-box; transform-origin: center; }
+.tricky { transform-origin: 50% 70%; }
+
+@keyframes star-twinkle {
+  0%, 100% { transform: scale(1) rotate(0); }
+  50%      { transform: scale(1.18) rotate(12deg); }
+}
+
+/* Walk: strolls left and right, turns around, taps the stick with every step */
+@keyframes tricky-walk {
+  0%   { translate: 0 0;   scale: 1 1; }
+  20%  { translate: 14% 0; scale: 1 1; }
+  23%  { translate: 14% 0; scale: -1 1; }
+  62%  { translate: -14% 0; scale: -1 1; }
+  65%  { translate: -14% 0; scale: 1 1; }
+  90%  { translate: 0 0;   scale: 1 1; }
+  100% { translate: 0 0;   scale: 1 1; }
+}
+@keyframes walk-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
+@keyframes walk-step { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes stick-tap { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+.tricky[data-state="walk"] { animation: tricky-walk 5.2s ease-in-out; }
+.tricky[data-state="walk"] .tricky__float { animation: walk-bob .5s ease-in-out infinite; }
+.tricky[data-state="walk"] .tricky__leg--l { animation: walk-step .5s ease-in-out infinite; }
+.tricky[data-state="walk"] .tricky__leg--r { animation: walk-step .5s ease-in-out infinite .25s; }
+.tricky[data-state="walk"] .tricky__arm--right { animation: stick-tap .5s ease-in-out infinite; }
+.tricky[data-state="walk"] .tricky__arm--left { transform: rotate(-8deg); }
+
+/* Swing: two big whooshes of the stick */
+@keyframes stick-swing {
+  0%   { transform: rotate(0); }
+  12%  { transform: rotate(18deg); }
+  30%  { transform: rotate(-165deg); }
+  45%  { transform: rotate(18deg); }
+  62%  { transform: rotate(-165deg); }
+  82%  { transform: rotate(0); }
+  100% { transform: rotate(0); }
+}
+@keyframes swing-lean { 0%, 100% { rotate: 0deg; } 30%, 62% { rotate: -5deg; } 45% { rotate: 4deg; } }
+.tricky[data-state="swing"] { animation: swing-lean 1.9s ease-in-out; }
+.tricky[data-state="swing"] .tricky__arm--right { animation: stick-swing 1.9s cubic-bezier(.45, .05, .3, 1); }
+
+/* Spin: twirls like a coin with both arms up */
+@keyframes spin-y { from { transform: perspective(600px) rotateY(0); } to { transform: perspective(600px) rotateY(720deg); } }
+.tricky[data-state="spin"] { animation: spin-y 2s ease-in-out; }
+.tricky[data-state="spin"] .tricky__arm--right { transform: rotate(-105deg); }
+.tricky[data-state="spin"] .tricky__arm--left { transform: rotate(105deg); }
+
+/* Jump: three squash-and-stretch hops, cheering */
+@keyframes tricky-jump {
+  0%, 100% { translate: 0 0;     scale: 1 1; }
+  8%       { translate: 0 0;     scale: 1.08 .9; }
+  22%      { translate: 0 -17%;  scale: .95 1.07; }
+  38%      { translate: 0 0;     scale: 1.08 .9; }
+  52%      { translate: 0 -12%;  scale: .96 1.05; }
+  66%      { translate: 0 0;     scale: 1.06 .93; }
+  80%      { translate: 0 -8%;   scale: .97 1.04; }
+  92%      { translate: 0 0;     scale: 1.04 .95; }
+}
+@keyframes cheer-r { 0%, 100% { transform: rotate(-35deg); } 50% { transform: rotate(-150deg); } }
+@keyframes cheer-l { 0%, 100% { transform: rotate(35deg); } 50% { transform: rotate(150deg); } }
+.tricky[data-state="jump"] { animation: tricky-jump 2.5s ease-in-out; transform-origin: 50% 100%; }
+.tricky[data-state="jump"] .tricky__arm--right { animation: cheer-r .62s ease-in-out infinite; }
+.tricky[data-state="jump"] .tricky__arm--left { animation: cheer-l .62s ease-in-out infinite; }
+
+/* Flip: a full backflip */
+@keyframes tricky-flip {
+  0%   { translate: 0 0;    rotate: 0deg;    scale: 1 1; }
+  12%  { translate: 0 0;    rotate: 0deg;    scale: 1.06 .92; }
+  50%  { translate: 0 -20%; rotate: -180deg; scale: 1 1; }
+  88%  { translate: 0 0;    rotate: -360deg; scale: 1.06 .92; }
+  100% { translate: 0 0;    rotate: -360deg; scale: 1 1; }
+}
+.tricky[data-state="flip"] { animation: tricky-flip 1.7s ease-in-out; transform-origin: 50% 55%; }
+.tricky[data-state="flip"] .tricky__arm--right { transform: rotate(-120deg); }
+.tricky[data-state="flip"] .tricky__arm--left { transform: rotate(120deg); }
+
+/* Dance: wiggle, head bop, arms alternating, feet shuffling */
+@keyframes tricky-dance {
+  0%, 100% { translate: 0 0;    rotate: 0deg; }
+  12%      { translate: 4% 0;   rotate: 6deg; }
+  25%      { translate: 0 -2%;  rotate: 0deg; }
+  37%      { translate: -4% 0;  rotate: -6deg; }
+  50%      { translate: 0 -2%;  rotate: 0deg; }
+  62%      { translate: 4% 0;   rotate: 6deg; }
+  75%      { translate: 0 -2%;  rotate: 0deg; }
+  87%      { translate: -4% 0;  rotate: -6deg; }
+}
+@keyframes dance-head { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes dance-arm-r { 0%, 100% { transform: rotate(-30deg); } 50% { transform: rotate(-145deg); } }
+@keyframes dance-arm-l { 0%, 100% { transform: rotate(145deg); } 50% { transform: rotate(30deg); } }
+.tricky[data-state="dance"] { animation: tricky-dance 4.4s ease-in-out; }
+.tricky[data-state="dance"] .tricky__float { animation: walk-bob .55s ease-in-out infinite; }
+.tricky[data-state="dance"] .tricky__headgroup { transform-origin: 100px 130px; animation: dance-head .55s ease-in-out infinite; }
+.tricky[data-state="dance"] .tricky__arm--right { animation: dance-arm-r .55s ease-in-out infinite; }
+.tricky[data-state="dance"] .tricky__arm--left { animation: dance-arm-l .55s ease-in-out infinite; }
+.tricky[data-state="dance"] .tricky__leg--l { animation: walk-step .275s ease-in-out infinite; }
+.tricky[data-state="dance"] .tricky__leg--r { animation: walk-step .275s ease-in-out infinite .137s; }
+
+/* Magic: stick raised, star glowing, sparkles twinkling */
+@keyframes wand-wave { 0%, 100% { transform: rotate(-140deg); } 50% { transform: rotate(-168deg); } }
+@keyframes star-glow {
+  0%, 100% { transform: scale(1.5); filter: none; }
+  50%      { transform: scale(2.1) rotate(25deg); filter: none; }
+}
+@keyframes sparkle { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; transform: scale(1.25); } }
+.tricky[data-state="magic"] .tricky__arm--right { animation: wand-wave .45s ease-in-out infinite; }
+.tricky[data-state="magic"] .tricky__star { animation: star-glow .9s ease-in-out infinite; }
+.tricky[data-state="magic"] .tricky__sparkles { opacity: 1; }
+.tricky[data-state="magic"] .tricky__sparkles path { animation: sparkle .7s ease-in-out infinite; }
+.tricky[data-state="magic"] .tricky__sparkles path:nth-child(2) { animation-delay: .23s; }
+.tricky[data-state="magic"] .tricky__sparkles path:nth-child(3) { animation-delay: .46s; }
+
+/* Fly: arms out like wings, jet flames under the feet (the flight itself is driven by TrickyGuide.jsx) */
+@keyframes flame { from { transform: scaleY(.65) scaleX(1.15); } to { transform: scaleY(1.35) scaleX(.85); } }
+@keyframes fly-hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.tricky__jets { opacity: 0; }
+.tricky__flame { fill: #8A9A5B; stroke: #566330; stroke-width: 1.5; transform-box: fill-box; transform-origin: 50% 0; }
+.tricky[data-state="fly"] .tricky__jets { opacity: 1; }
+.tricky[data-state="fly"] .tricky__flame { animation: flame .12s ease-in-out infinite alternate; }
+.tricky[data-state="fly"] .tricky__flame:nth-child(2) { animation-delay: .06s; }
+.tricky[data-state="fly"] .tricky__float { animation: fly-hover .45s ease-in-out infinite; }
+.tricky[data-state="fly"] .tricky__arm--right { transform: rotate(-78deg); }
+.tricky[data-state="fly"] .tricky__arm--left { transform: rotate(78deg); }
+.tricky[data-state="fly"] .tricky__bulb { animation-duration: .5s; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0ms !important;
+  }
+  .js .reveal, .js .section-head.reveal > * { opacity: 1; translate: none; scale: none; transition: none; }
+}

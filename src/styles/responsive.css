@@ -1,0 +1,129 @@
+/* ==========================================================================
+   responsive.css — tablet and mobile adjustments (desktop-first)
+   ========================================================================== */
+
+/* ---------- Tablet (768px – 1024px): links tighten so everything stays on one line ---------- */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .site-header__inner { gap: .75rem; }
+  .brand { gap: .55rem; }
+  .brand__name { font-size: .9rem; }
+  .site-nav__link { padding: .4rem .55rem; font-size: .84rem; }
+  .site-nav__link::after { left: .55rem; right: .55rem; }
+  .header-cta { padding: .4rem .8rem; font-size: .84rem; }
+}
+
+/* ---------- Mobile navigation (below 768px): hamburger + dropdown panel ---------- */
+@media (max-width: 767px) {
+  .nav-toggle { display: block; margin-left: auto; }
+  .header-cta { display: none; }
+  .site-nav__item--mobile { display: block; }
+
+  .site-nav {
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    display: block;
+    flex: none;
+    max-height: calc(100dvh - var(--header-h));
+    padding: .6rem var(--gutter) 1rem;
+    overflow-y: auto;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 18px 30px -20px rgba(31, 36, 32, .35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity .25s, transform .3s var(--ease), visibility 0s .3s;
+  }
+  .site-nav.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .site-nav__list { flex-direction: column; align-items: stretch; gap: 0; }
+  .site-nav__link { padding: .85rem .2rem; font-size: 1rem; border-bottom: 1px solid var(--border); }
+  .site-nav__link::after { display: none; }
+  .site-nav__link.is-active { color: var(--accent); }
+
+  .nav-backdrop {
+    display: block;
+    position: fixed; inset: 0;
+    z-index: 998;
+    background: rgba(31, 36, 32, .4);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s, visibility 0s .3s;
+  }
+  .nav-backdrop.is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
+}
+
+/* ---------- Tablet and below ---------- */
+@media (max-width: 1100px) {
+  .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 960px) {
+  .exp { grid-template-columns: 1fr; }
+  .exp__meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; }
+  .exp__logo { margin-bottom: 0; }
+  .cx-split { grid-template-columns: 1fr; }
+  .proj-row { grid-template-columns: 3rem minmax(0, 1fr); }
+  .proj-row__thumbs, .proj-row__note { grid-column: 2; }
+  .hobby-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hobby-card, .hobby-card:nth-child(n+4) { grid-column: span 1; }
+  .hobby-card:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 880px) {
+  .hero__grid { grid-template-columns: 1fr; }
+  .hero-photo { order: -1; width: min(100%, 320px); justify-self: start; }
+  .about-card { grid-template-columns: 1fr; }
+  .about__head { position: static; }
+  .proj-feature { grid-template-columns: 1fr; }
+  .tricky-intro { flex-wrap: wrap; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .exp__list { grid-template-columns: 1fr; }
+  .cx-form { grid-template-columns: 1fr; }
+  .hobby-grid { grid-template-columns: 1fr; }
+  .hobby-card:last-child { grid-column: auto; }
+  .facts > div { grid-template-columns: 5.2rem minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  :root { --header-h: 68px; }
+  .brand__name { font-size: .95rem; }
+  .hero__actions .btn { flex: 1 1 100%; }
+  .coach { gap: .7rem; padding: .65rem .8rem; }
+  .coach__robot { width: 46px; }
+  .coach__text { max-height: 6.2em; font-size: .88rem; }
+  .icard { padding: .85rem .9rem; }
+  .project__head { gap: .6rem 1rem; }
+  .tab { padding: .5rem .8rem; }
+  .guide__avatar { width: 66px; height: 66px; padding: 6px; }
+  .bubble { font-size: .88rem; }
+  .tricky-intro .btn { width: 100%; }
+}
+
+@media (max-width: 520px) {
+  .skill-grid { grid-template-columns: 1fr; }
+  .proj-feature__shots img:nth-child(2) { transform: none; }
+}
+
+/* ---------- Gallery pop-up ---------- */
+@media (max-width: 760px) {
+  .vmodal__head { flex-wrap: wrap; }
+  .vmodal__back { margin-left: auto; }
+  .vmodal__body { grid-template-columns: 1fr; gap: 1.4rem; }
+  .vmodal__recent { padding-left: 0; border-left: 0; }
+  .vcats { max-height: none; }
+}
+@media (max-width: 480px) { .vthumbs { grid-template-columns: 1fr; } }
+
+/* Short landscape phones: keep the guide from covering content */
+@media (max-height: 480px) and (orientation: landscape) {
+  .guide__avatar { width: 54px; height: 54px; }
+  .bubble--guide { max-width: 260px; }
+}
+
+/* ---------- Desktop: let project tabs wrap instead of scrolling sideways ---------- */
+@media (min-width: 881px) {
+  .tabs { flex-wrap: wrap; overflow: visible; }
+}

@@ -1,0 +1,28 @@
+/* ----------------------------------------------------------------------
+   SITE CONFIG — edit these values. Empty values show as "coming soon"
+   instead of linking to a made-up address.
+   ---------------------------------------------------------------------- */
+export const SITE_CONFIG = {
+  // Opens a new Gmail compose window addressed to you (no account-chooser page; signed-in visitors land straight on "New message").
+  email: 'https://mail.google.com/mail/?view=cm&fs=1&to=bhuvanvarshit2001@gmail.com',  // a web link, or a plain address like 'name@example.com'
+  emailAddress: 'bhuvanvarshit2001@gmail.com',     // shown on the Email card and copied by "Copy Email" (leave '' to hide)
+  phone: '+91-6303510945',                     // shown on the Phone card; "Call Now" dials it (leave '' to hide)
+  linkedin: 'https://www.linkedin.com/in/bhuvan-varshit-tamarana-81435a172/',
+  github: 'https://github.com/bhuvanvarshit',
+  resume: 'resume/Bhuvan_Varshit_Resume.pdf',  // put your PDF in /public/resume with this name
+  joinDate: '2025-03-18',                      // ACS Technologies Limited joining date
+  allowCvUpload: true                          // shows the "Upload CV" button in Contact (set false before deploying if you prefer)
+};
+
+import { asset } from './utils';
+
+const isWebLink = (v) => /^https?:\/\//i.test(v);
+
+/** How each config key becomes a link. `missing` is the message shown for an empty value. */
+export const LINK_RULES = {
+  // A web link (https://...) opens in a new tab; a plain address opens the visitor's mail app.
+  email: { href: (v) => (isWebLink(v) ? v : 'mailto:' + v), text: (v) => (isWebLink(v) ? 'Gmail' : v), external: isWebLink, missing: 'Email will be added soon.' },
+  linkedin: { href: (v) => v, text: (v) => v.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), external: true, missing: 'LinkedIn link will be added soon.' },
+  github: { href: (v) => v, text: (v) => v.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), external: true, missing: 'GitHub link will be added soon.' },
+  resume: { href: (v) => asset(v), text: () => 'Download PDF', external: false, missing: 'CV will be available soon.' }
+};
