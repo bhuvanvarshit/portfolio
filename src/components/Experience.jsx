@@ -4,7 +4,7 @@ import { asset } from '../utils';
 
 /*
   Experience & Education timeline (shown under Featured projects).
-  Each entry = a badge on the glowing spine + a detail card. Edit the text here.
+  Each entry is one row: logo, stage, date and place on the left, the details on the right. Edit the text here.
 */
 const ENTRIES = [
   {
@@ -67,55 +67,38 @@ const ENTRIES = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="section section--alt" aria-labelledby="experience-title" data-guide-section tabIndex={-1}>
+    <section id="experience" className="section section--white" aria-labelledby="experience-title" data-guide-section tabIndex={-1}>
       <div className="container">
-        <Reveal as="header" className="section-head section-head--center">
+        <Reveal as="header" className="section-head">
           <p className="eyebrow">Career Journey</p>
           <h2 id="experience-title" className="section-title">Experience &amp; Education</h2>
           <p className="section-lead">The evolution from an electronics background to building production-ready mobile apps.</p>
         </Reveal>
 
         <ol className="career">
-          {ENTRIES.map((e, i) => (
-            <li className="career__row" key={e.role}>
-              {/* Left: stage label, glowing badge on the axis, company / school pill */}
-              <Reveal className="career__spine" from="fade">
-                <p className="career__stage">{e.stage}</p>
+          {ENTRIES.map((e) => (
+            <Reveal as="li" className="exp" from="up" key={e.role}>
+              <div className="exp__meta">
                 <div className={['exp__logo', e.logoFill && 'exp__logo--fill', e.logoZoom && 'exp__logo--zoom'].filter(Boolean).join(' ')}>
-                  <img src={asset(e.logo)} alt={`${e.label} logo`} width="88" height="88" loading="lazy" decoding="async" />
+                  <img src={asset(e.logo)} alt={`${e.label} logo`} width="52" height="52" loading="lazy" decoding="async" />
                 </div>
-                <p className="exp__label">{e.label}</p>
-              </Reveal>
+                <p className="exp__stage">{e.stage}</p>
+                <p className="exp__date">{e.dateTime ? <time dateTime={e.dateTime}>{e.date}</time> : e.date}</p>
+                <p className="exp__loc"><Icon name="pin" /> {e.location}</p>
+              </div>
 
-              {/* Right: detail card */}
-              <Reveal as="article" className="exp__card" from="right" index={1}>
-                <header className="exp__head">
-                  <div>
-                    <h3 className="exp__role">{e.role}</h3>
-                    <p className="exp__sub">
-                      {e.org} <span aria-hidden="true">•</span>
-                      <span className="exp__loc"><Icon name="pin" /> {e.location}</span>
-                    </p>
-                  </div>
-                  <p className="exp__date">
-                    {e.dateTime ? <time dateTime={e.dateTime}>{e.date}</time> : e.date}
-                  </p>
-                </header>
-
-                <div className="exp__body">
-                  <p>{e.summary}</p>
-                  <ul className="check-list exp__list">
-                    {e.points.map((p) => <li key={p}>{p}</li>)}
-                  </ul>
-                </div>
-
-                <footer className="exp__foot">
-                  <ul className="chips" aria-label="Skills and tools">
-                    {e.tags.map((t) => <li className="chip" key={t}>{t}</li>)}
-                  </ul>
-                </footer>
-              </Reveal>
-            </li>
+              <article>
+                <h3 className="exp__role">{e.role}</h3>
+                <p className="exp__org">{e.org}</p>
+                <p className="exp__summary">{e.summary}</p>
+                <ul className="check-list exp__list">
+                  {e.points.map((p) => <li key={p}>{p}</li>)}
+                </ul>
+                <ul className="chips" aria-label="Skills and tools">
+                  {e.tags.map((tag) => <li className="chip" key={tag}>{tag}</li>)}
+                </ul>
+              </article>
+            </Reveal>
           ))}
         </ol>
       </div>

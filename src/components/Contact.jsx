@@ -109,15 +109,13 @@ export default function Contact() {
   return (
     <section id="contact" className="section" aria-labelledby="contact-title" data-guide-section tabIndex={-1}>
       <div className="container">
-        <Reveal as="header" className="cx-head">
-          <p className="cx-eyebrow"><span>Contact</span></p>
-          <h2 id="contact-title" className="cx-title">Let's Connect</h2>
-          <p className="cx-lead">Have a project in mind? Let's connect and discuss how I can help bring your ideas to life.</p>
-        </Reveal>
-
         <div className="cx-split">
           {/* Left: plain contact details */}
-          <Reveal className="cx-info" from="left">
+          <Reveal className="cx-info" from="up">
+            <p className="eyebrow">Contact</p>
+            <h2 id="contact-title" className="section-title">Let's Connect</h2>
+            <p className="cx-lead">Have a project in mind? Let's connect and discuss how I can help bring your ideas to life.</p>
+
             <h3 className="cx-info__title">Get in touch today</h3>
             <p className="cx-info__lead">I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
 
@@ -152,7 +150,7 @@ export default function Contact() {
           </Reveal>
 
           {/* Right: message form */}
-          <Reveal as="form" className="cx-form" from="right" onSubmit={onSubmit} aria-label="Send me a message">
+          <Reveal as="form" className="cx-form" from="up" onSubmit={onSubmit} aria-label="Send me a message">
             <Field label="Name" id="cx-name"><input id="cx-name" name="name" type="text" placeholder="Your name" autoComplete="name" required /></Field>
             <Field label="Email" id="cx-email"><input id="cx-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" required /></Field>
             <Field label="Phone" id="cx-phone"><input id="cx-phone" name="phone" type="tel" placeholder="Your phone number" autoComplete="tel" /></Field>

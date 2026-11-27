@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Icon from './Icon';
 import Reveal from './Reveal';
+import TrickyRobot from './TrickyRobot';
 import { useTricky } from '../context/TrickyContext';
 import { linkClass, useSiteLink } from '../context/SiteContext';
 import { asset } from '../utils';
@@ -15,20 +16,12 @@ function SocialLink({ k, label, icon }) {
 }
 
 export default function Hero() {
-  const { startTour } = useTricky();
+  const { startTour, tour } = useTricky();
   const resume = useSiteLink('resume');
   const [photoFailed, setPhotoFailed] = useState(false);
 
   return (
     <section id="home" className="hero" aria-labelledby="hero-title" data-guide-section tabIndex={-1}>
-      {/* Atmosphere: blue glows, a faint grid and a few particles */}
-      <div className="hero__bg" aria-hidden="true">
-        <span className="orb orb--violet"></span>
-        <span className="orb orb--teal"></span>
-        <span className="orb orb--blue"></span>
-        <span className="dots"></span>
-      </div>
-
       <div className="container hero__grid">
         <Reveal className="hero__copy" from="left">
           <p className="hero__eyebrow"><Icon name="pin" /> Hyderabad, India</p>
@@ -44,7 +37,6 @@ export default function Hero() {
               <Icon name="download" /> Download CV
             </a>
             <a className="btn btn--secondary" href="#projects">View projects <Icon name="arrow" /></a>
-            <button className="btn btn--ghost" type="button" onClick={startTour}>Meet Tricky</button>
           </div>
 
           <ul className="social-list" aria-label="Social links">
@@ -53,15 +45,18 @@ export default function Hero() {
             <SocialLink k="email" label="Email" icon="mail" />
           </ul>
 
-          <p className="highlights__label">Quick highlights</p>
-          <ul className="highlights">
-            <li><Icon name="phone" /> Cross-platform apps</li>
-            <li><Icon name="code" /> Flutter &amp; Dart</li>
-            <li><Icon name="server" /> REST API integration</li>
-          </ul>
+          {/* Tricky: introduced on purpose, with a clear label and a way to start the tour */}
+          <div className={tour.active ? 'tricky-intro is-touring' : 'tricky-intro'}>
+            <div className="tricky-intro__bot" aria-hidden="true"><TrickyRobot /></div>
+            <p className="tricky-intro__text">
+              <strong>Meet Tricky, your guide</strong>
+              <span>A short voice tour of my work. You can mute it at any time.</span>
+            </p>
+            <button className="btn btn--primary btn--sm" type="button" onClick={startTour}>Take the tour</button>
+          </div>
         </Reveal>
 
-        <Reveal as="figure" from="right" className="hero__stage hero-photo">
+        <Reveal as="figure" from="right" className="hero-photo">
           <div className="hero-photo__frame">
             {/* Photo lives at public/assets/images/profile.jpg. If it is missing, initials are shown instead. */}
             <img
@@ -72,18 +67,13 @@ export default function Hero() {
               onError={() => setPhotoFailed(true)}
             />
             <div className="hero-photo__fallback" aria-hidden="true" hidden={!photoFailed}>BV</div>
-            <figcaption className="hero-photo__caption">
-              <strong>Bhuvan Varshit</strong>
-              <span>Flutter Developer • Hyderabad</span>
-            </figcaption>
           </div>
+          <figcaption>
+            <span><strong>Bhuvan Varshit</strong> · Flutter Developer</span>
+            <span>Hyderabad</span>
+          </figcaption>
         </Reveal>
       </div>
-
-      <a className="scroll-hint" href="#about" aria-label="Scroll down to About">
-        <span className="scroll-hint__label">Scroll Down</span>
-        <span className="scroll-hint__mouse"><i></i></span>
-      </a>
     </section>
   );
 }
