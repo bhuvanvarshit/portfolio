@@ -11,7 +11,7 @@ export const SITE_CONFIG = {
   github: 'https://github.com/bhuvanvarshit',
   resume: 'resume/Bhuvan_Varshit_Resume.pdf',  // put your PDF in /public/resume with this name
   joinDate: '2025-03-18',                      // ACS Technologies Limited joining date
-  allowCvUpload: true                          // shows the "Upload CV" button in Contact (set false before deploying if you prefer)
+  allowCvUpload: false                         // shows the "Upload CV" button in Contact (off for the public site)
 };
 
 import { asset } from './utils';

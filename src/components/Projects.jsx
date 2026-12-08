@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState } from 'react';
 import Icon from './Icon';
 import Reveal from './Reveal';
+import ShotCarousel3D from './ShotCarousel3D';
 // The pop-up is only needed after a click, so it loads in its own chunk.
 const ProjectModal = lazy(() => import('./ProjectModal'));
 import { PROJECTS } from '../data/projects';
@@ -57,8 +58,9 @@ function FeaturedProject({ project, index, onOpen }) {
 /* The remaining projects are compact rows. */
 function ProjectRow({ project, index, onOpen }) {
   const shots = project.screenshots.slice(0, 2);
+  const stage = project.carousel3d && project.screenshots.length >= 3;
   return (
-    <Reveal as="article" className="proj-row" from="up">
+    <Reveal as="article" className={`proj-row${stage ? ' proj-row--stage' : ''}`} from="up">
       <span className="proj-num">{pad(index + 1)}</span>
       <div>
         <h3 className="proj-title">{project.name}</h3>
@@ -66,7 +68,9 @@ function ProjectRow({ project, index, onOpen }) {
         <Tags project={project} />
         <Actions project={project} index={index} onOpen={onOpen} />
       </div>
-      {shots.length > 0
+      {stage
+        ? <ShotCarousel3D shots={project.screenshots} name={project.name} />
+        : shots.length > 0
         ? (
           <div className="proj-row__thumbs">
             {shots.map((s) => (

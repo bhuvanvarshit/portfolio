@@ -78,8 +78,8 @@ export const PROJECTS = [
       { src: 'assets/projects/digi-sanchika/profile.jpg', alt: 'Digi Sanchika profile screen with pending requests, library and account security', caption: 'Profile' }
     ],
     links: [
-      { label: 'Source code', url: '' },
-      { label: 'Live demo', url: '' }
+      { label: 'Source code', url: 'https://github.com/bhuvanvarshit/digisanchika_mobile_app' }
+      // Add { label: 'Live demo', url: '...' } here once you have the deployed address.
     ]
   },
 
@@ -139,11 +139,22 @@ export const PROJECTS = [
       { challenge: 'Showing changing data without confusing the user.', learning: 'Separating loading, loaded and error states kept the screen stable while data updated.' },
       { challenge: 'Avoiding unnecessary rebuilds.', learning: 'Listening only to the state a widget needs keeps the UI responsive.' }
     ],
-    screenshots: [],
+    carousel3d: true,   // show the screenshots as the 3D carousel on the project card
+    screenshots: [
+      { src: 'assets/projects/device-monitoring/sign-in.jpg', alt: 'Device Monitor sign-in screen with email and password fields', caption: 'Sign in' },
+      { src: 'assets/projects/device-monitoring/overview.jpg', alt: 'Overview dashboard with registered, online and offline device totals and network health', caption: 'Overview' },
+      { src: 'assets/projects/device-monitoring/activity-status.jpg', alt: 'Overview charts showing hourly device activity and the device status distribution', caption: 'Activity & status' },
+      { src: 'assets/projects/device-monitoring/network-devices.jpg', alt: 'Network connectivity summary and the list of recently active devices', caption: 'Network & devices' },
+      { src: 'assets/projects/device-monitoring/recent-alerts.jpg', alt: 'Recent alerts listing devices going offline and coming back online', caption: 'Recent alerts' },
+      { src: 'assets/projects/device-monitoring/all-devices.jpg', alt: 'All Devices screen with search, filters and CPU, RAM, disk and battery for each device', caption: 'All devices' },
+      { src: 'assets/projects/device-monitoring/users-summary.jpg', alt: 'Users and Devices summary cards for registered users and devices in use', caption: 'Users & devices' },
+      { src: 'assets/projects/device-monitoring/users.jpg', alt: 'Registered users list with role and login status', caption: 'Registered users' },
+      { src: 'assets/projects/device-monitoring/alerts.jpg', alt: 'Alerts and notifications screen with severity and status filters', caption: 'Alerts' },
+      { src: 'assets/projects/device-monitoring/reports.jpg', alt: 'Reports and analytics screen with report types and a period selector', caption: 'Reports' }
+    ],
     links: [
-      { label: 'Source code', url: '' },
-      { label: 'Live demo', url: '' }
-    ]
+      { label: 'Source code', url: 'https://github.com/bhuvanvarshit/device_montioring_system' }
+    ]   // not deployed, so there is no live demo link
   },
 
   {
@@ -211,9 +222,8 @@ export const PROJECTS = [
       { src: 'assets/projects/task-driver/meeting-details.jpg', alt: 'Task Driver meeting details screen with participants and voice recording controls', caption: 'Meeting details' }
     ],
     links: [
-      { label: 'Source code', url: '' },
-      { label: 'Live demo', url: '' }
-    ]
+      { label: 'Source code', url: 'https://github.com/bhuvanvarshit/Task_Driver_Application' }
+    ]   // not deployed, so there is no live demo link
   }
 ];
 

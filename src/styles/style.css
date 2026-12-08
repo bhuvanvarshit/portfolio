@@ -486,6 +486,46 @@ p, li { text-wrap: pretty; }
 .proj-row__thumbs img { width: 74px; border: 1px solid var(--border-strong); border-radius: 12px; }
 .proj-row__note { font-size: .86rem; font-weight: 500; color: var(--muted); }
 
+/* 3D screenshot carousel: the active screenshot is in front, its neighbours sit behind it on each side */
+.proj-row--stage { grid-template-columns: 4rem minmax(0, 1fr) minmax(300px, 460px); }
+.stage3d { container-type: inline-size; min-width: 0; }
+.stage3d__viewport {
+  --w: clamp(120px, 38cqw, 190px);               /* width of the active screenshot */
+  position: relative;
+  height: calc(var(--w) * 2.2145 + 1.5rem);      /* 1595 / 720: screenshots keep their own aspect ratio */
+  perspective: 1200px;
+  touch-action: pan-y;
+  user-select: none;
+  border-radius: 14px;
+}
+.stage3d__viewport:focus-visible { outline-offset: 4px; }
+.stage3d__card {
+  position: absolute; top: 50%; left: 50%;
+  width: var(--w); margin: 0;
+  translate: -50% -50%;
+  transition: transform .6s cubic-bezier(.22, .8, .26, 1), opacity .45s ease, filter .45s ease;
+  will-change: transform;
+}
+.stage3d__card img, .stage3d__btn {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 720 / 1595;
+  border-radius: 20px;
+}
+.stage3d__card img { border: 1px solid var(--border-strong); background: var(--bg-2); object-fit: cover; box-shadow: 0 12px 24px -18px rgba(31, 36, 32, .5); transition: box-shadow .6s ease; }
+.stage3d__btn { padding: 0; border: 0; background: none; cursor: pointer; }
+.stage3d__card.is-center { z-index: 3; transform: translate3d(0, 0, 0) scale(1); }
+.stage3d__card.is-center img { box-shadow: 0 26px 44px -24px rgba(31, 36, 32, .55); }
+.stage3d__card.is-left { z-index: 2; opacity: .78; filter: saturate(.85); transform: translate3d(calc(var(--w) * -.8), 0, -140px) rotateY(32deg) scale(.86); }
+.stage3d__card.is-right { z-index: 2; opacity: .78; filter: saturate(.85); transform: translate3d(calc(var(--w) * .8), 0, -140px) rotateY(-32deg) scale(.86); }
+.stage3d__card.is-left:hover, .stage3d__card.is-right:hover { opacity: .95; }
+.stage3d__card.is-far-left, .stage3d__card.is-far-right { z-index: 1; opacity: 0; pointer-events: none; }
+.stage3d__card.is-far-left { transform: translate3d(calc(var(--w) * -1), 0, -260px) rotateY(36deg) scale(.72); }
+.stage3d__card.is-far-right { transform: translate3d(calc(var(--w) * 1), 0, -260px) rotateY(-36deg) scale(.72); }
+.stage3d__bar { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: .4rem; }
+.stage3d__caption { display: flex; flex-direction: column; align-items: center; min-width: 9rem; text-align: center; }
+.stage3d__caption strong { font-size: .95rem; font-weight: 600; }
+.stage3d__caption span { font-size: .8rem; color: var(--muted); }
+
 /* ---------- Project details pop-up (inside the modal) ---------- */
 .project__head { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; margin-bottom: 1.2rem; }
 .project__index { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 700; line-height: 1; color: var(--indicator); }

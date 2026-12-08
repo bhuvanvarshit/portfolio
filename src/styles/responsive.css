@@ -64,6 +64,8 @@
   .cx-split { grid-template-columns: 1fr; }
   .proj-row { grid-template-columns: 3rem minmax(0, 1fr); }
   .proj-row__thumbs, .proj-row__note { grid-column: 2; }
+  .proj-row--stage { grid-template-columns: 3rem minmax(0, 1fr); }
+  .proj-row--stage .stage3d { grid-column: 1 / -1; width: min(100%, 460px); justify-self: center; }
   .hobby-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hobby-card, .hobby-card:nth-child(n+4) { grid-column: span 1; }
   .hobby-card:last-child { grid-column: 1 / -1; }
