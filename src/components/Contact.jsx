@@ -1,6 +1,7 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 import Reveal from './Reveal';
+import PhoneRequestModal from './PhoneRequestModal';
 import { SITE_CONFIG } from '../config';
 import { linkClass, useCvViewLink, useSite, useSiteLink } from '../context/SiteContext';
 
@@ -75,11 +76,27 @@ export default function Contact() {
   const resume = useSiteLink('resume');
 
   const email = SITE_CONFIG.emailAddress || '';
-  const phone = (SITE_CONFIG.phone || '').trim();
-  const dial = phone.replace(/[^\d+]/g, '');
+  const phoneOnRequest = Boolean(SITE_CONFIG.phoneOnRequest);
 
+  // Clicking the copy icon shows a green "Copied" beside it for two seconds.
+  const [copied, setCopied] = useState(false);
+  const copiedTimer = useRef(null);
+  useEffect(() => () => clearTimeout(copiedTimer.current), []);
   const copyEmail = async () => {
-    toast((await copyText(email)) ? 'Email address copied.' : 'Could not copy. The address is ' + email);
+    if (await copyText(email)) {
+      setCopied(true);
+      clearTimeout(copiedTimer.current);
+      copiedTimer.current = setTimeout(() => setCopied(false), 2000);
+    } else {
+      toast('Could not copy. The address is ' + email);
+    }
+  };
+
+  // The number is not published on the page. The phone button opens a request dialog for recruiters.
+  const [requestOpen, setRequestOpen] = useState(false);
+  const openRequest = () => {
+    if (!email) { toast('Email address will be added soon.'); return; }
+    setRequestOpen(true);
   };
 
   // There is no server behind this portfolio, so "Send message" opens a Gmail draft addressed to Bhuvan with the form filled in.
@@ -124,11 +141,18 @@ export default function Contact() {
                 <li>
                   <Icon name="mail" />
                   <span>{email}</span>
-                  <button className="cx-copy" type="button" onClick={copyEmail}>Copy Email</button>
+                  <span className="cx-actions">
+                    {copied && <span className="cx-copied" role="status"><Icon name="check" /> Copied</span>}
+                    <button className="cx-icon-btn" type="button" onClick={copyEmail} aria-label="Copy email address" title="Copy email address">
+                      <Icon name="copy" />
+                    </button>
+                    {phoneOnRequest && (
+                      <button className="cx-icon-btn" type="button" onClick={openRequest} aria-label="Request contact number by email" title="Request contact number">
+                        <Icon name="call" />
+                      </button>
+                    )}
+                  </span>
                 </li>
-              )}
-              {phone && (
-                <li><Icon name="call" /><a href={`tel:${dial}`}>{phone}</a></li>
               )}
               <li><Icon name="pin" /><span>Hyderabad, India</span></li>
             </ul>
@@ -162,6 +186,14 @@ export default function Contact() {
 
         {SITE_CONFIG.allowCvUpload && <CvUpload />}
       </div>
+
+      {requestOpen && (
+        <PhoneRequestModal
+          email={email}
+          onDraft={(failed) => toast(failed ? "Couldn't send it automatically, so a Gmail draft opened. Press Send there." : 'Opening a Gmail draft to request the number.')}
+          onClose={() => setRequestOpen(false)}
+        />
+      )}
     </section>
   );
 }

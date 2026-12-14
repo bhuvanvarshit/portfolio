@@ -1,9 +1,57 @@
 /* ==========================================================================
-   responsive.css — tablet and mobile adjustments (desktop-first)
+   responsive.css — one place for every breakpoint.
+
+   The five screen ranges
+     Desktop / large   1025px and up   the base layout in style.css (no query needed)
+     Laptop             769 – 1024px   @media (max-width: 1024px)   [+ exclusive range block]
+     Tablet             601 –  768px   @media (max-width:  768px)
+     Large mobile       481 –  600px   @media (max-width:  600px)
+     Small mobile       320 –  480px   @media (max-width:  480px)
+
+   How it works: style.css holds the desktop design. Each query below only ADDS what changes
+   at that width, and it also applies to every narrower range, so a rule is written once and
+   never has to be repeated or fought with in a smaller block. Blocks with a "min-width" and a
+   "max-width" together apply to one range only.
+
+   Keep the 768px value in sync with MOBILE_QUERY in components/Header.jsx.
    ========================================================================== */
 
-/* ---------- Tablet (768px – 1024px): links tighten so everything stays on one line ---------- */
-@media (min-width: 768px) and (max-width: 1024px) {
+
+/* ==========================================================================
+   LARGE SCREENS — 1600px and up: scale the type and the page width up a little
+   so a wide monitor does not look like a small page floating in empty space.
+   ========================================================================== */
+@media (min-width: 1600px) {
+  html { font-size: 106.25%; }
+  :root { --container: 1320px; }
+}
+@media (min-width: 2200px) {
+  html { font-size: 118.75%; }
+  :root { --container: 1560px; }
+}
+
+
+/* ==========================================================================
+   LAPTOP and below — 1024px
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* The contact form sits in a half-width column here, so its fields stack. */
+  .cx-form { grid-template-columns: 1fr; }
+
+  /* Two-column blocks get a little more room for their text. */
+  .about-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); }
+  .facts > div { grid-template-columns: 5.2rem minmax(0, 1fr); gap: .75rem; }
+  .exp { grid-template-columns: 190px minmax(0, 1fr); }
+
+  /* The Tricky card lets its button drop to a second line when the column is narrow. */
+  .tricky-intro { flex-wrap: wrap; }
+  .tricky-intro__text { flex: 1 1 14rem; }
+}
+
+/* Laptop only (769 – 1024px): tighten the header so every link stays on one line. */
+@media (min-width: 769px) and (max-width: 1024px) {
   .site-header__inner { gap: .75rem; }
   .brand { gap: .55rem; }
   .brand__name { font-size: .9rem; }
@@ -12,8 +60,18 @@
   .header-cta { padding: .4rem .8rem; font-size: .84rem; }
 }
 
-/* ---------- Mobile navigation (below 768px): hamburger + dropdown panel ---------- */
-@media (max-width: 767px) {
+/* Laptop and up: project tabs wrap instead of scrolling sideways. */
+@media (min-width: 769px) {
+  .tabs { flex-wrap: wrap; overflow: visible; }
+}
+
+
+/* ==========================================================================
+   TABLET and below — 768px
+   Navigation becomes the hamburger menu; two-column sections stack.
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* ----- navigation ----- */
   .nav-toggle { display: block; margin-left: auto; }
   .header-cta { display: none; }
   .site-nav__item--mobile { display: block; }
@@ -50,49 +108,56 @@
     transition: opacity .3s, visibility 0s .3s;
   }
   .nav-backdrop.is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
-}
 
-/* ---------- Tablet and below ---------- */
-@media (max-width: 1100px) {
-  .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 960px) {
+  /* ----- layout: stack the two-column sections ----- */
+  .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 230px); gap: 1.5rem 2rem; }
+  .about-card { grid-template-columns: 1fr; }
+  .about__head { position: static; }
+  .proj-feature { grid-template-columns: 1fr; }
   .exp { grid-template-columns: 1fr; }
   .exp__meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; }
   .exp__logo { margin-bottom: 0; }
   .cx-split { grid-template-columns: 1fr; }
-  .proj-row { grid-template-columns: 3rem minmax(0, 1fr); }
-  .proj-row__thumbs, .proj-row__note { grid-column: 2; }
-  .proj-row--stage { grid-template-columns: 3rem minmax(0, 1fr); }
-  .proj-row--stage .stage3d { grid-column: 1 / -1; width: min(100%, 460px); justify-self: center; }
+  .cx-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* full width again, so two-up fields fit */
   .hobby-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hobby-card, .hobby-card:nth-child(n+4) { grid-column: span 1; }
   .hobby-card:last-child { grid-column: 1 / -1; }
+
+  /* ----- gallery pop-up ----- */
+  .vmodal__head { flex-wrap: wrap; }
+  .vmodal__back { margin-left: auto; }
+  .vmodal__body { grid-template-columns: 1fr; gap: 1.4rem; }
+  .vmodal__recent { padding-left: 0; border-left: 0; }
+  .vcats { max-height: none; }
+
+  /* ----- long words and addresses never push the page wider ----- */
+  h1, h2, h3, h4, p, li, dd, a { overflow-wrap: break-word; }
 }
 
-@media (max-width: 880px) {
+
+/* ==========================================================================
+   LARGE MOBILE and below — 600px
+   ========================================================================== */
+@media (max-width: 600px) {
+  :root { --header-h: 68px; }
+  .brand__name { font-size: .95rem; }
+
+  /* The photo goes above the text, so there is no empty column beside it. */
   .hero__grid { grid-template-columns: 1fr; }
   .hero-photo { order: -1; width: min(100%, 320px); justify-self: start; }
-  .about-card { grid-template-columns: 1fr; }
-  .about__head { position: static; }
-  .proj-feature { grid-template-columns: 1fr; }
-  .tricky-intro { flex-wrap: wrap; }
-}
+  .hero__actions .btn { flex: 1 1 100%; }
 
-/* ---------- Mobile ---------- */
-@media (max-width: 640px) {
   .exp__list { grid-template-columns: 1fr; }
   .cx-form { grid-template-columns: 1fr; }
   .hobby-grid { grid-template-columns: 1fr; }
   .hobby-card:last-child { grid-column: auto; }
   .facts > div { grid-template-columns: 5.2rem minmax(0, 1fr); }
-}
 
-@media (max-width: 600px) {
-  :root { --header-h: 68px; }
-  .brand__name { font-size: .95rem; }
-  .hero__actions .btn { flex: 1 1 100%; }
+  /* Projects: the middle screenshot lines up with the others on narrow screens. */
+  .proj-feature__shots img:nth-child(2), .proj-feature__shots--empty span:nth-child(2) { transform: none; }
+  .proj-feature__shots--empty p { margin-top: 1rem; }
+
+  /* Tricky coach bar and speech bubbles */
   .coach { gap: .7rem; padding: .65rem .8rem; }
   .coach__robot { width: 46px; }
   .coach__text { max-height: 6.2em; font-size: .88rem; }
@@ -102,30 +167,70 @@
   .guide__avatar { width: 66px; height: 66px; padding: 6px; }
   .bubble { font-size: .88rem; }
   .tricky-intro .btn { width: 100%; }
+
+  /* Gallery pop-up header: the title keeps a readable width; "Back" drops to the next line if it must. */
+  .vmodal__titles { flex: 1 1 10rem; }
 }
 
-@media (max-width: 520px) {
+
+/* ==========================================================================
+   SMALL MOBILE — 480px and below (down to 320px)
+   ========================================================================== */
+@media (max-width: 480px) {
+  .vthumbs { grid-template-columns: 1fr; }
   .skill-grid { grid-template-columns: 1fr; }
-  .proj-feature__shots img:nth-child(2) { transform: none; }
+  .section-head { margin-bottom: 2rem; }
+  .hero__title { font-size: clamp(2.2rem, 11vw, 2.5rem); }
+  .hero-photo { width: 100%; }
+  .hero-photo figcaption { flex-wrap: wrap; gap: .2rem 1rem; }
+  .about-card { padding: 1.4rem 1.15rem; }
+  .cx-form { padding: 1.15rem; }
+  .cx-lines li { gap: .6rem; }
+
+  /* Pop-ups use almost the whole screen. */
+  .modal, .modal--gallery, .modal--request { width: calc(100% - 1rem); max-height: calc(100dvh - 1rem); }
+  .reqmodal__head { gap: .75rem; }
+  .reqmodal__actions .btn { flex: 1 1 auto; }
+  .modal__dialog { max-height: calc(100dvh - 1rem); }
+  .modal__close { top: .6rem; right: .6rem; }
+  .shot-carousel__item { flex-basis: min(190px, 58%); }
+
+  /* Tricky coach bar: smaller, so it leaves room for the content behind it. */
+  .coach { gap: .5rem; padding: .55rem .65rem; align-items: flex-start; }
+  .coach__robot { width: 34px; }
+  .coach__text { max-height: 4.6em; font-size: .84rem; }
+  .coach__actions { gap: .3rem; margin-top: .45rem; }
+  .coach__actions .chip-btn { padding: .35rem .6rem; font-size: .76rem; }
 }
 
-/* ---------- Gallery pop-up ---------- */
-@media (max-width: 760px) {
-  .vmodal__head { flex-wrap: wrap; }
-  .vmodal__back { margin-left: auto; }
-  .vmodal__body { grid-template-columns: 1fr; gap: 1.4rem; }
-  .vmodal__recent { padding-left: 0; border-left: 0; }
-  .vcats { max-height: none; }
-}
-@media (max-width: 480px) { .vthumbs { grid-template-columns: 1fr; } }
 
-/* Short landscape phones: keep the guide from covering content */
+/* ==========================================================================
+   TOUCH TARGETS — phones and tablets, and any touch screen at any width.
+   Interactive controls are at least 44 x 44 px (the usual accessibility guideline).
+   ========================================================================== */
+@media (max-width: 768px), (pointer: coarse) {
+  .btn, .btn--sm, .chip-btn, .link-pill, .tab, .vmodal__back, .cx-submit { min-height: 44px; }
+  .btn--text { min-height: 44px; }
+  .chip-btn, .link-pill, .vmodal__back { display: inline-flex; align-items: center; justify-content: center; }
+  .social-link { width: 44px; height: 44px; }
+  .icon-btn { width: 44px; height: 44px; }
+  .brand { min-height: 44px; }
+  .site-nav__link { min-height: 44px; display: flex; align-items: center; }
+  .cx-icon-btn { width: 44px; height: 44px; }
+  .cx-field input { min-height: 44px; }
+}
+
+
+/* The header "Contact" button is visible from 769px up; make it a full-size target on touch screens. */
+@media (min-width: 769px) and (pointer: coarse) {
+  .header-cta { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+
+/* ==========================================================================
+   SHORT LANDSCAPE PHONES — keep the Tricky guide from covering content.
+   ========================================================================== */
 @media (max-height: 480px) and (orientation: landscape) {
   .guide__avatar { width: 54px; height: 54px; }
   .bubble--guide { max-width: 260px; }
-}
-
-/* ---------- Desktop: let project tabs wrap instead of scrolling sideways ---------- */
-@media (min-width: 881px) {
-  .tabs { flex-wrap: wrap; overflow: visible; }
 }

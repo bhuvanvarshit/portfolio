@@ -69,6 +69,7 @@ export const PROJECTS = [
       { challenge: 'Handling slow or failing network calls.', learning: 'Modelling loading, success and error as explicit states made the UI predictable.' },
       { challenge: 'Keeping the app and API in agreement.', learning: 'Testing endpoints in Postman first made it easier to match models to real responses.' }
     ],
+    carousel3d: true,   // show the screenshots as the 3D carousel on the project card
     screenshots: [
       { src: 'assets/projects/digi-sanchika/sign-in.jpg', alt: 'Digi Sanchika sign-in screen with email and password fields', caption: 'Sign in' },
       { src: 'assets/projects/digi-sanchika/home.jpg', alt: 'Digi Sanchika home screen with quick actions, recent documents and activity', caption: 'Home' },
@@ -213,6 +214,7 @@ export const PROJECTS = [
       { challenge: 'Keeping the list in sync after changes.', learning: 'Updating state in one provider and notifying listeners keeps every screen consistent.' },
       { challenge: 'Validating user input cleanly.', learning: 'Keeping validation close to the form while keeping business logic in the provider.' }
     ],
+    carousel3d: true,   // show the screenshots as the 3D carousel on the project card
     screenshots: [
       { src: 'assets/projects/task-driver/overview.jpg', alt: 'Task Driver overview screen with task totals, overall progress and today\'s tasks', caption: 'Overview' },
       { src: 'assets/projects/task-driver/projects.jpg', alt: 'Task Driver projects screen with project statistics and project cards', caption: 'Projects' },

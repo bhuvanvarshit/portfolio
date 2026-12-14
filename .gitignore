@@ -1,2 +1,5 @@
 node_modules
 dist
+
+# Apps Script copy that has the real phone number in it: never commit
+apps-script/*.local.gs

@@ -32,16 +32,24 @@ function Actions({ project, index, onOpen }) {
   );
 }
 
-/* The first project is shown large, with its real screenshots. */
-function FeaturedProject({ project, index, onOpen }) {
+/* Every project uses the same large layout: three screenshots beside the description.
+   A project with no screenshots yet gets empty frames of the same size, so the section stays even. */
+function ProjectBlock({ project, index, onOpen }) {
   const shots = project.screenshots.slice(0, 3);
   return (
     <Reveal as="article" className="proj-feature" from="up">
-      {shots.length > 0 && (
+      {project.carousel3d && project.screenshots.length >= 3 ? (
+        <ShotCarousel3D shots={project.screenshots} name={project.name} />
+      ) : shots.length > 0 ? (
         <div className="proj-feature__shots">
           {shots.map((s) => (
             <img key={s.src} src={asset(s.src)} alt={s.alt || `${project.name} screenshot`} width="720" height="1595" loading="lazy" decoding="async" />
           ))}
+        </div>
+      ) : (
+        <div className="proj-feature__shots proj-feature__shots--empty" role="img" aria-label={`${project.name}: screenshots coming soon`}>
+          <span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" />
+          <p aria-hidden="true">Screenshots coming soon</p>
         </div>
       )}
       <div>
@@ -55,38 +63,9 @@ function FeaturedProject({ project, index, onOpen }) {
   );
 }
 
-/* The remaining projects are compact rows. */
-function ProjectRow({ project, index, onOpen }) {
-  const shots = project.screenshots.slice(0, 2);
-  const stage = project.carousel3d && project.screenshots.length >= 3;
-  return (
-    <Reveal as="article" className={`proj-row${stage ? ' proj-row--stage' : ''}`} from="up">
-      <span className="proj-num">{pad(index + 1)}</span>
-      <div>
-        <h3 className="proj-title">{project.name}</h3>
-        <p className="proj-desc">{project.overview[0]}</p>
-        <Tags project={project} />
-        <Actions project={project} index={index} onOpen={onOpen} />
-      </div>
-      {stage
-        ? <ShotCarousel3D shots={project.screenshots} name={project.name} />
-        : shots.length > 0
-        ? (
-          <div className="proj-row__thumbs">
-            {shots.map((s) => (
-              <img key={s.src} src={asset(s.src)} alt={s.alt || `${project.name} screenshot`} width="720" height="1595" loading="lazy" decoding="async" />
-            ))}
-          </div>
-        )
-        : <span className="proj-row__note">Screenshots coming soon</span>}
-    </Reveal>
-  );
-}
-
 export default function Projects() {
   const [openIndex, setOpenIndex] = useState(null);
   const open = (i) => setOpenIndex(i);
-  const [featured, ...others] = PROJECTS;
 
   return (
     <section id="projects" className="section" aria-labelledby="projects-title" data-guide-section tabIndex={-1}>
@@ -97,13 +76,9 @@ export default function Projects() {
           <p className="section-lead">Choose a project to see how it was built, what it does and what I learned.</p>
         </Reveal>
 
-        {featured && <FeaturedProject project={featured} index={0} onOpen={open} />}
-
-        {others.length > 0 && (
-          <div className="proj-rows">
-            {others.map((p, i) => <ProjectRow key={p.id} project={p} index={i + 1} onOpen={open} />)}
-          </div>
-        )}
+        <div className="proj-list">
+          {PROJECTS.map((p, i) => <ProjectBlock key={p.id} project={p} index={i} onOpen={open} />)}
+        </div>
       </div>
 
       {openIndex !== null && (

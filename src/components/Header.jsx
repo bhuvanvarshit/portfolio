@@ -12,7 +12,7 @@ const LINKS = [
 const CONTACT = { id: 'contact', label: 'Contact' };
 const SPY_IDS = [...LINKS, CONTACT].map((l) => l.id);
 
-const MOBILE_QUERY = '(max-width: 767px)';
+const MOBILE_QUERY = '(max-width: 768px)';   // keep in sync with the tablet breakpoint in styles/responsive.css
 
 /** Fixed header: brand, responsive nav, scroll spy and the reading-progress bar. */
 export default function Header() {

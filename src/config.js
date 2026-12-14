@@ -6,7 +6,13 @@ export const SITE_CONFIG = {
   // Opens a new Gmail compose window addressed to you (no account-chooser page; signed-in visitors land straight on "New message").
   email: 'https://mail.google.com/mail/?view=cm&fs=1&to=bhuvanvarshit2001@gmail.com',  // a web link, or a plain address like 'name@example.com'
   emailAddress: 'bhuvanvarshit2001@gmail.com',     // shown on the Email card and copied by "Copy Email" (leave '' to hide)
-  phone: '+91-6303510945',                     // shown on the Phone card; "Call Now" dials it (leave '' to hide)
+  phoneOnRequest: true,                        // true: the Contact section shows a phone button that opens "Request contact number" instead of a phone number
+
+  // "Request contact number" pop-up. Paste the web-app URL of your Google Apps Script here (setup: apps-script/README.md).
+  // Then each request emails you a "Review request" link, the recruiter gets an automatic "received" email, and when you click
+  // Approve your number is emailed to them from your Gmail. Your number lives only in that script, never on the website.
+  // If this is '' (or sending fails), the pop-up opens a Gmail draft to you instead.
+  requestEndpoint: 'https://script.google.com/macros/s/AKfycbyuv8obpU2-UQtNO2S1-9-DYkwbO2aDA18L8qebbDXq5r_MYMTDHIy6CF6NJH1CEu0/exec',
   linkedin: 'https://www.linkedin.com/in/bhuvan-varshit-tamarana-81435a172/',
   github: 'https://github.com/bhuvanvarshit',
   resume: 'resume/Bhuvan_Varshit_Resume.pdf',  // put your PDF in /public/resume with this name
