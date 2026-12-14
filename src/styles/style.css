@@ -454,6 +454,22 @@ p, li { text-wrap: pretty; }
 
 /* ---------- Skills: plain grouped lists ---------- */
 .skill-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 3rem); }
+
+/* "How this portfolio is built": call-to-action under the skills grid */
+.stack-cta {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.stack-cta__copy { flex: 1 1 22rem; min-width: 0; }
+.stack-cta__title { margin-top: .35rem; font-family: var(--serif); font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.2; }
+.stack-cta__text { margin-top: .5rem; max-width: 46ch; color: var(--muted); }
+.stack-cta .btn { flex: none; }
 .skill-card__title {
   font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
   color: var(--accent);
